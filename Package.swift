@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "YolbilMobileSDK",
     platforms: [
-        .iOS(.v15)
+        .iOS("15.1")
     ],
 
     products: [
@@ -18,8 +18,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "YolbilMobileSDK",
-            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.09/YolbilMobileSDK.xcframework.zip",
-            checksum: "ef903cdb66ec88e26fc614e4e37c14c78a4ae74256cc5b3303ab59a0c97a04ea"
+            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.10/YolbilMobileSDK.xcframework.zip",
+            checksum: "e0c21da71976f18a21f9210932ce7ef31c54eaa3a6484381a9a77952d04dc035"
         ),
         
         .binaryTarget(
@@ -87,6 +87,12 @@ let package = Package(
             url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/inavi/INVAlglib/0.1.3/INVAlglib.xcframework.zip",
             checksum: "3e8bea18d84cdfa5ffb79f3ce889766bfea7c37957b15511bef397a083f95d18"
         ),
+
+        .binaryTarget(
+            name: "onnxruntime",
+            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.10/onnxruntime.xcframework.zip",
+            checksum: "25f518c37e4c3658e9142892200da8ea901a6f3b8695c9e21d577152c21c7880"
+        ),
         
         .target(
             name: "YolbilMobileSDKWrapper",
@@ -102,11 +108,13 @@ let package = Package(
                 "INVflatbuffers",
                 "INVData",
                 "INVeventpp",
-                "INVAlglib"
+                "INVAlglib",
+                "onnxruntime"
 
             ],
             path: "Sources/YolbilMobileSDKWrapper",
-            linkerSettings: [
+            resources: [.copy("Resources/YolbilSpeechModels.bundle")],
+            linkerSettings: [.linkedFramework("CoreML"),
                 .linkedLibrary("c++"),
                 
                 .linkedFramework("Foundation"),
@@ -115,6 +123,7 @@ let package = Package(
                 .linkedFramework("SystemConfiguration"),
                 
                 .linkedFramework("CFNetwork"),
+                .linkedFramework("ImageIO"),
                 
                 .linkedLibrary("z"),
                 .linkedLibrary("bz2"),
