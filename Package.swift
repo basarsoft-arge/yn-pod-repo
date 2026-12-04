@@ -18,8 +18,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "YolbilMobileSDK",
-            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.10/YolbilMobileSDK.xcframework.zip",
-            checksum: "e0c21da71976f18a21f9210932ce7ef31c54eaa3a6484381a9a77952d04dc035"
+            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.13-rc.1/YolbilMobileSDK.xcframework.zip",
+            checksum: "4b4e2733f5ac9596ed1d7a40f023027890822fcf3fbd536e103a33cbc9b10b66"
         ),
         
         .binaryTarget(
@@ -90,8 +90,8 @@ let package = Package(
 
         .binaryTarget(
             name: "onnxruntime",
-            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.10/onnxruntime.xcframework.zip",
-            checksum: "25f518c37e4c3658e9142892200da8ea901a6f3b8695c9e21d577152c21c7880"
+            url: "https://artifactory.basarsoft.com.tr/artifactory/generic-release-local/pods/yolbil/YerliNavigasyon-SPM/3.0.13-rc.1/onnxruntime.xcframework.zip",
+            checksum: "c92b0568a25965e9e599874976036428b3147a8dabef0df111d63ec74b4ea104"
         ),
         
         .target(
